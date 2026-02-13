@@ -194,9 +194,9 @@ plot_pathway <- function( rg, regulation.step, regulation.flow, gene.from,
                     rg.pathway <- induced_subgraph( rg, 
                         c( gene.from.to.net, path.gene.current ) )
                     
-                    regulation.rg.pathway <- mean( 
+                    regulation.rg.pathway <- mean( as.matrix(
                         calculate.regulation( rg.pathway, regulation.step, 
-                            gene.from, gene.to.net ) 
+                            gene.from, gene.to.net ) )
                     )
                     regulation.fraction.new <- regulation.rg.pathway / 
                         regulation.rg
