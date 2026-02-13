@@ -160,7 +160,7 @@ plot_pathway <- function( rg, regulation.step, regulation.flow, gene.from,
     
     plot.pw.title.base <- paste(strwrap(plot.pw.title.base, width = 30), collapse = "\n")
     
-    regulation.rg <- mean( regulation.flow[ gene.from, gene.to.net ] )
+    regulation.rg <- mean( as.matrix( regulation.flow[ gene.from, gene.to.net ] ) )
     gene.next.max <- min( pathway.gene.max, 
         length( regulation.intermediate.gene ) )
     
